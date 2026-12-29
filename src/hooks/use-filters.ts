@@ -2,7 +2,7 @@ import { useLocation, useSearchParams } from 'react-router'
 import {
   CATEGORIES,
   CHARTS,
-  MARKETS,
+  OVERSEAS_MARKETS,
   PERIODS,
   SOURCES,
   type CountryFilter,
@@ -14,10 +14,10 @@ import {
 function optionsFor(pathname: string) {
   // 상세 페이지는 어느 차트에서 들어와도 같은 범위를 보여줘야 하므로 모든 값을 허용한다.
   const detail = pathname.startsWith('/menu/')
+  // 국내 차트는 대한민국으로 고정하고, 해외 트렌드에서만 국가를 고른다.
+  const overseas: CountryFilter[] = ['overseas', ...OVERSEAS_MARKETS]
   const countries: CountryFilter[] =
-    pathname === '/global'
-      ? ['overseas', ...MARKETS.filter((m) => m !== 'kr')]
-      : ['all', ...MARKETS, ...(detail ? (['overseas'] as const) : [])]
+    pathname === '/global' ? overseas : ['kr', ...(detail ? overseas : [])]
   const platforms: PlatformFilter[] =
     pathname === '/sns'
       ? ['sns', 'instagram', 'youtube', 'tiktok']

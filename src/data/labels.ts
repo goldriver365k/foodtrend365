@@ -9,8 +9,7 @@ export const CHART_DESCRIPTIONS: Record<Chart, string> = {
 }
 export const PERIOD_LABELS: Record<Period, string> = { day: '일간', week: '주간', month: '월간', year: '연간' }
 export const COUNTRY_LABELS: Record<CountryFilter, string> = {
-  all: '전체 국가', overseas: '해외 전체', kr: '대한민국', us: '미국',
-  jp: '일본', cn: '중국', th: '태국', vn: '베트남',
+  kr: '대한민국', overseas: '해외 전체', us: '미국', jp: '일본', cn: '중국', fr: '프랑스',
 }
 export const PLATFORM_LABELS: Record<PlatformFilter, string> = {
   all: '종합', sns: 'SNS 종합', instagram: '인스타그램', youtube: '유튜브',

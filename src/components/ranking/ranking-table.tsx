@@ -15,7 +15,7 @@ function MenuLink({ id, children, ...props }: { id: string; children: React.Reac
   const { query } = useFilters()
   // 경로별 기본 범위(SNS 종합, 해외 전체)도 상세 페이지로 넘긴다.
   const params = new URLSearchParams(search)
-  if (query.country !== 'all') params.set('country', query.country)
+  if (query.country !== 'kr') params.set('country', query.country)
   if (query.platform !== 'all') params.set('platform', query.platform)
   if (pathname !== '/') params.set('from', pathname)
   return (

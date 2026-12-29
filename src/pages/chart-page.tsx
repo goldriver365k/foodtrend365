@@ -3,7 +3,7 @@ import { DemoBadge } from '@/components/demo-badge'
 import { FilterBar } from '@/components/ranking/filter-bar'
 import { RankingTable } from '@/components/ranking/ranking-table'
 import { StateMessage } from '@/components/state-message'
-import { CHART_DESCRIPTIONS, CHART_LABELS, PERIOD_LABELS } from '@/data/labels'
+import { CHART_DESCRIPTIONS, CHART_LABELS, COUNTRY_LABELS, PERIOD_LABELS } from '@/data/labels'
 import { repository } from '@/data/repository'
 import { CHARTS, PERIODS, type Chart } from '@/data/types'
 import { useAsync } from '@/hooks/use-async'
@@ -75,7 +75,9 @@ export function ChartPage() {
         <h1 className="text-2xl font-extrabold tracking-tight md:text-3xl">{title}</h1>
         {state.status === 'success' && state.data.origin === 'demo' && <DemoBadge />}
       </div>
-      <p className="mt-1 text-sm text-muted-foreground">{CHART_DESCRIPTIONS[query.chart]}</p>
+      <p className="mt-1 text-sm text-muted-foreground">
+        {COUNTRY_LABELS[query.country]} · {CHART_DESCRIPTIONS[query.chart]}
+      </p>
 
       <FilterBar />
 

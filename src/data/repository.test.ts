@@ -4,7 +4,7 @@ import { createHttpRepository } from './http-repository'
 import type { RankingQuery } from './types'
 
 const query: RankingQuery = {
-  chart: 'top', period: 'day', country: 'all', platform: 'all', category: 'all', search: '',
+  chart: 'top', period: 'day', country: 'kr', platform: 'all', category: 'all', search: '',
 }
 const names = async (patch: Partial<RankingQuery>) =>
   (await demoRepository.getRankings({ ...query, ...patch })).entries.map((e) => e.menu.name)
@@ -20,7 +20,10 @@ describe('demo repository', () => {
 
   it.each([
     { period: 'week' },
+    { country: 'us' },
     { country: 'jp' },
+    { country: 'cn' },
+    { country: 'fr' },
     { country: 'overseas' },
     { platform: 'tiktok' },
     { platform: 'sns' },

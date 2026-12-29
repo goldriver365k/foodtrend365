@@ -56,7 +56,8 @@ API만 사용하며, 실패하면 오류 화면을 보여주고 예시 데이터
 | `GET /menus/:id?period&country&platform` | `MenuDetail`, 없으면 404 |
 | `GET /menus?ids=a,b` | `{ menus: Menu[] }` |
 
-형식은 `src/data/types.ts`에 있습니다. 차트별 개수 제한과 순위 계산은 서버가 담당하며,
+형식은 `src/data/types.ts`에 있습니다. `country`는 국내 차트가 `kr`, 해외 트렌드가
+`overseas | us | jp | cn | fr`입니다. 차트별 개수 제한과 순위 계산은 서버가 담당하며,
 `search`가 있으면 제한 없이 실제 순위를 담아 돌려줍니다.
 
 ## 색상

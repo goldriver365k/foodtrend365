@@ -1,6 +1,6 @@
 export const CHARTS = ['top', 'hot', 'new'] as const
 export const PERIODS = ['day', 'week', 'month', 'year'] as const
-export const MARKETS = ['kr', 'us', 'jp', 'cn', 'th', 'vn'] as const
+export const OVERSEAS_MARKETS = ['us', 'jp', 'cn', 'fr'] as const
 export const SOURCES = ['instagram', 'youtube', 'tiktok', 'naver', 'google'] as const
 export const CATEGORIES = [
   '한식', '분식', '중식', '일식', '양식', '아시안',
@@ -9,12 +9,12 @@ export const CATEGORIES = [
 
 export type Chart = (typeof CHARTS)[number]
 export type Period = (typeof PERIODS)[number]
-export type Market = (typeof MARKETS)[number]
+export type Market = 'kr' | (typeof OVERSEAS_MARKETS)[number]
 export type Source = (typeof SOURCES)[number]
 export type Category = (typeof CATEGORIES)[number]
 
-/** all = 전체 국가, overseas = 한국을 제외한 국가 */
-export type CountryFilter = 'all' | 'overseas' | Market
+/** kr = 국내 차트, overseas = 해외 트렌드 대상 국가 전체 */
+export type CountryFilter = 'overseas' | Market
 /** all = 종합, sns = 인스타그램·유튜브·틱톡 */
 export type PlatformFilter = 'all' | 'sns' | Source
 

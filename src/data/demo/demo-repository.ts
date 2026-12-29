@@ -1,7 +1,7 @@
 import { CHART_LIMITS } from '../labels'
 import { matchesSearch } from '../search'
 import {
-  MARKETS,
+  OVERSEAS_MARKETS,
   SOURCES,
   type CountryFilter,
   type Menu,
@@ -26,9 +26,7 @@ function noise(key: string) {
 }
 
 function marketsOf(country: CountryFilter) {
-  if (country === 'all') return MARKETS
-  if (country === 'overseas') return MARKETS.filter((m) => m !== 'kr')
-  return [country]
+  return country === 'overseas' ? OVERSEAS_MARKETS : [country]
 }
 
 function sourcesOf(platform: PlatformFilter) {

@@ -31,12 +31,14 @@ export function FilterBar() {
   const { query, countries, platforms, setFilter } = useFilters()
   return (
     <div className="scroll-strip items-center gap-2 py-3">
-      <FilterSelect
-        label="국가"
-        value={query.country}
-        options={countries.map((value) => ({ value, label: COUNTRY_LABELS[value] }))}
-        onChange={(value) => setFilter('country', value)}
-      />
+      {countries.length > 1 && (
+        <FilterSelect
+          label="국가"
+          value={query.country}
+          options={countries.map((value) => ({ value, label: COUNTRY_LABELS[value] }))}
+          onChange={(value) => setFilter('country', value)}
+        />
+      )}
       <FilterSelect
         label="업종"
         value={query.category}
