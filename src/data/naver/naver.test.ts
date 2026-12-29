@@ -40,9 +40,14 @@ describe('naver collector', () => {
     const { fetcher, requests } = fakeApi()
     const snapshot = await collectNaver(MENUS, credentials, { fetcher, now })
     expect(requests.every((r) => r.keywordGroups.length <= 5)).toBe(true)
-    const last = (id: string) => snapshot.daily.values[id].at(-1)!
-    // 서로 다른 요청에 속한 메뉴끼리도 검색량 비율이 유지된다.
-    expect(last('menu-150') / last('menu-050')).toBeCloseTo(3, 3)
+    const latest = (id: string) => snapshot.periods.day.values[id][0]
+    // 서로 다른 요청에 속한 메뉴끼리도 검색량 비율이 유지된다(지수는 비율의 제곱근).
+    expect(latest('menu-150') / latest('menu-050')).toBeCloseTo(Math.sqrt(3), 2)
+
+    // 파일에는 지수만 담고 네이버 원본 시계열은 남기지 않는다.
+    expect(Object.keys(snapshot).sort()).toEqual(['collectedAt', 'periods'])
+    const all = Object.values(snapshot.periods).flatMap((p) => Object.values(p.values))
+    expect(all.every((list) => list.length <= 14 && list.every((v) => v >= 0 && v <= 100))).toBe(true)
 
     const repo = createNaverRepository('/x', async () => new Response(JSON.stringify(snapshot)))
     const result = await repo.getRankings(query)

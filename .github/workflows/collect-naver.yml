@@ -7,6 +7,7 @@ on:
       - .github/workflows/collect-naver.yml
       - scripts/collect-naver.ts
       - src/data/naver/collect.ts
+      - src/data/naver/snapshot.ts
       - src/data/menus.ts
   workflow_dispatch:
     inputs:

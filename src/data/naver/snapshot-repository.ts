@@ -2,7 +2,7 @@ import { CHART_LIMITS } from '../labels'
 import { MENUS, toMenu, type CatalogMenu } from '../menus'
 import { matchesSearch } from '../search'
 import type { TrendRepository, TrendScope } from '../types'
-import { indexer, type NaverSnapshot } from './snapshot'
+import { indexer, type IndexSnapshot } from './snapshot'
 
 const unsupported = ({ country, platform }: TrendScope) =>
   country !== 'kr'
@@ -24,8 +24,9 @@ export function createNaverRepository(
   async function load(signal?: AbortSignal) {
     const response = await fetcher(url, { signal, cache: 'no-cache' })
     if (!response.ok) throw new Error(`수집 데이터 오류 (${response.status})`)
-    const snapshot = (await response.json()) as NaverSnapshot
-    if (!snapshot?.daily?.dates?.length || !snapshot.monthly?.dates?.length) {
+    const snapshot = (await response.json()) as IndexSnapshot
+    const periods = snapshot?.periods
+    if (!periods || ![periods.day, periods.week, periods.month, periods.year].every((p) => p?.values)) {
       throw new Error('수집 데이터 형식이 올바르지 않습니다.')
     }
     return snapshot
@@ -37,10 +38,10 @@ export function createNaverRepository(
       if (unavailable) return { origin: 'live', entries: [], unavailable }
 
       const snapshot = await load(signal)
-      const { index, endDate } = indexer(snapshot, scope.period)
+      const { index, endDate, has } = indexer(snapshot, scope.period)
       const pool = MENUS.filter(
         (menu) =>
-          menu.id in snapshot.daily.values &&
+          has(menu.id) &&
           (category === 'all' || menu.category === category) &&
           (chart !== 'new' || menu.isNewTrend),
       )
@@ -73,9 +74,9 @@ export function createNaverRepository(
       if (unavailable) throw new Error(unavailable)
 
       const snapshot = await load(signal)
-      if (!(id in snapshot.daily.values)) return null
-      const { index, periods } = indexer(snapshot, scope.period)
-      const pool = MENUS.filter((item) => item.id in snapshot.daily.values)
+      const { index, periods, has } = indexer(snapshot, scope.period)
+      if (!has(id)) return null
+      const pool = MENUS.filter((item) => has(item.id))
       const unit = { day: '일', week: '주', month: '개월', year: '년' }[scope.period]
 
       return {

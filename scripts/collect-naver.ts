@@ -1,4 +1,4 @@
-// 네이버 검색어 트렌드를 수집해 public/data/naver.json 을 만든다.
+// 네이버 검색어 트렌드를 수집해 지수만 담은 public/data/naver.json 을 만든다.
 import { mkdirSync, renameSync, writeFileSync } from 'node:fs'
 import { MENUS } from '../src/data/menus.ts'
 import { collectNaver } from '../src/data/naver/collect.ts'
@@ -24,4 +24,5 @@ const snapshot = await collectNaver(MENUS, { clientId, clientSecret }).catch((er
 mkdirSync('public/data', { recursive: true })
 writeFileSync('public/data/naver.json.tmp', JSON.stringify(snapshot))
 renameSync('public/data/naver.json.tmp', 'public/data/naver.json')
-console.log(`저장 완료: 메뉴 ${Object.keys(snapshot.daily.values).length}개, ${snapshot.daily.dates.at(-1)}까지`)
+const { day } = snapshot.periods
+console.log(`저장 완료: 메뉴 ${Object.keys(day.values).length}개, ${day.endDate}까지`)

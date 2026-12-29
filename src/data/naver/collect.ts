@@ -3,7 +3,7 @@
  * 명세: https://api.ncloud-docs.com/docs/naver-api-hub-search-trend
  */
 import type { CatalogMenu } from '../menus.ts'
-import type { NaverSnapshot, Series } from './snapshot.ts'
+import { buildSnapshot, type IndexSnapshot, type Series } from './snapshot.ts'
 
 export const SEARCH_TREND_URL = 'https://naverapihub.apigw.ntruss.com/search-trend/v1/search'
 
@@ -108,11 +108,9 @@ export async function collectNaver(
   menus: CatalogMenu[],
   credentials: Credentials,
   { fetcher = fetch, now = new Date() }: { fetcher?: typeof fetch; now?: Date } = {},
-): Promise<NaverSnapshot> {
+): Promise<IndexSnapshot> {
   const ranges = collectionRanges(now)
-  return {
-    collectedAt: now.toISOString(),
-    daily: await collectSeries(menus, ranges.daily, credentials, fetcher),
-    monthly: await collectSeries(menus, ranges.monthly, credentials, fetcher),
-  }
+  const daily = await collectSeries(menus, ranges.daily, credentials, fetcher)
+  const monthly = await collectSeries(menus, ranges.monthly, credentials, fetcher)
+  return buildSnapshot(now.toISOString(), daily, monthly)
 }
