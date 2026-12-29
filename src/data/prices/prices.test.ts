@@ -45,6 +45,20 @@ describe('식재료 가격 수집', () => {
     })
   })
 
+  it('접속이 실패하면 다시 시도하고, 계속 실패하면 멈춘다', async () => {
+    let calls = 0
+    const ok = paged([[row('20260310', '100')]], 1)
+    const flaky: typeof fetch = async (input, init) => {
+      if (++calls < 3) throw new TypeError('fetch failed')
+      return ok(input, init)
+    }
+    await expect(collectPrices('key', { fetcher: flaky, retryDelay: 0 })).resolves.toBeDefined()
+
+    calls = -100
+    await expect(collectPrices('key', { fetcher: flaky, retryDelay: 0 })).rejects.toThrow('fetch failed')
+    expect(calls).toBe(-95)
+  })
+
   it('자료가 끝까지 오지 않으면 실패한다', async () => {
     await expect(collectPrices('key', { fetcher: paged([[row('20260301', '1')]], 5) })).rejects.toThrow(
       '끝까지',

@@ -9,6 +9,7 @@ const SEOUL = '1101'
 const RETAIL = '01'
 const PAGE_SIZE = 1000
 const MAX_PAGES = 30
+const ATTEMPTS = 5
 
 type Row = Record<string, string | undefined>
 
@@ -16,6 +17,18 @@ const DAY = 86_400_000
 const ymd = (date: Date) => date.toISOString().slice(0, 10).replaceAll('-', '')
 const isoDate = (value: string) => `${value.slice(0, 4)}-${value.slice(4, 6)}-${value.slice(6, 8)}`
 const toPrice = (value: string | undefined) => Number(String(value ?? '').replaceAll(',', ''))
+
+/** 해외 서버에서는 접속이 가끔 실패한다. 연결 자체가 안 될 때만 다시 시도한다. */
+async function fetchWithRetry(url: URL, fetcher: typeof fetch, retryDelay: number) {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return await fetcher(url, { signal: AbortSignal.timeout(60_000) })
+    } catch (error) {
+      if (attempt >= ATTEMPTS) throw error
+      await new Promise((resolve) => setTimeout(resolve, retryDelay * attempt))
+    }
+  }
+}
 
 export function summarize(rows: Row[]): IngredientPrice[] {
   const groups = new Map<string, Row[]>()
@@ -53,7 +66,11 @@ export function summarize(rows: Row[]): IngredientPrice[] {
 
 export async function collectPrices(
   key: string,
-  { fetcher = fetch, now = new Date() }: { fetcher?: typeof fetch; now?: Date } = {},
+  {
+    fetcher = fetch,
+    now = new Date(),
+    retryDelay = 10_000,
+  }: { fetcher?: typeof fetch; now?: Date; retryDelay?: number } = {},
 ): Promise<PriceSnapshot> {
   const kst = now.getTime() + 9 * 3600_000
   const rows: Row[] = []
@@ -72,7 +89,7 @@ export async function collectPrices(
       'cond[se_cd::EQ]': RETAIL,
     }).toString()
 
-    const response = await fetcher(url, { signal: AbortSignal.timeout(60_000) })
+    const response = await fetchWithRetry(url, fetcher, retryDelay)
     const text = await response.text()
     if (!response.ok) throw new Error(`가격 API 오류 ${response.status}: ${text.slice(0, 300)}`)
 
