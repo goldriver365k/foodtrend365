@@ -20,7 +20,6 @@
 @import '@radix-ui/colors/cyan.css';
 
 /* 브랜드 강조 색상 팔레트. <html data-accent="..."> 값으로 전환한다. */
-:root,
 [data-accent='orange'] {
   --brand: var(--orange-9);
   --brand-text: var(--orange-11);
@@ -35,6 +34,7 @@
   --brand-tint: var(--jade-2);
   --brand-solid: var(--jade-11);
 }
+:root,
 [data-accent='violet'] {
   --brand: var(--violet-9);
   --brand-text: var(--violet-11);
