@@ -11,7 +11,7 @@ import {
   type TrendRepository,
   type TrendScope,
 } from '../types'
-import { DEMO_MENUS, type DemoMenu } from './menus'
+import { MENUS, toMenu, type CatalogMenu } from '../menus'
 
 /** 문자열에서 항상 같은 0~1 값을 만든다(FNV-1a). */
 function noise(key: string) {
@@ -52,28 +52,24 @@ function score(menu: Menu, { period, country, platform }: TrendScope, offset: nu
   return Math.round(Math.min(100, value) * 10) / 10
 }
 
-function ranksBy(menus: DemoMenu[], value: (menu: DemoMenu) => number) {
+function ranksBy(menus: CatalogMenu[], value: (menu: CatalogMenu) => number) {
   const sorted = menus
     .map((menu) => ({ menu, value: value(menu) }))
     .sort((a, b) => b.value - a.value || a.menu.id.localeCompare(b.menu.id))
   return new Map(sorted.map((item, index) => [item.menu.id, index + 1]))
 }
 
-function isDebut(menu: DemoMenu, period: Period) {
+function isDebut(menu: CatalogMenu, period: Period) {
   return menu.isNewTrend && noise(`${menu.id}|${period}|debut`) < 0.2
-}
-
-function toMenu({ isNewTrend: _, ...menu }: DemoMenu): Menu {
-  return menu
 }
 
 export const demoRepository: TrendRepository = {
   async getRankings({ chart, category, search, ...scope }) {
-    const pool = DEMO_MENUS.filter(
+    const pool = MENUS.filter(
       (menu) =>
         (category === 'all' || menu.category === category) && (chart !== 'new' || menu.isNewTrend),
     )
-    const value = (offset: number) => (menu: DemoMenu) =>
+    const value = (offset: number) => (menu: CatalogMenu) =>
       chart === 'hot'
         ? score(menu, scope, offset) - score(menu, scope, offset + 1)
         : score(menu, scope, offset)
@@ -100,13 +96,13 @@ export const demoRepository: TrendRepository = {
   },
 
   async getMenuDetail(id, scope) {
-    const menu = DEMO_MENUS.find((item) => item.id === id)
+    const menu = MENUS.find((item) => item.id === id)
     if (!menu) return null
 
     const unit = { day: '일', week: '주', month: '개월', year: '년' }[scope.period]
-    const current = ranksBy(DEMO_MENUS, (m) => score(m, scope, 0))
+    const current = ranksBy(MENUS, (m) => score(m, scope, 0))
     const previous = ranksBy(
-      DEMO_MENUS.filter((m) => !isDebut(m, scope.period)),
+      MENUS.filter((m) => !isDebut(m, scope.period)),
       (m) => score(m, scope, 1),
     )
 
@@ -128,7 +124,7 @@ export const demoRepository: TrendRepository = {
   },
 
   async getMenus(ids) {
-    const menus = ids.flatMap((id) => DEMO_MENUS.filter((menu) => menu.id === id).map(toMenu))
+    const menus = ids.flatMap((id) => MENUS.filter((menu) => menu.id === id).map(toMenu))
     return { origin: 'demo', menus }
   },
 }

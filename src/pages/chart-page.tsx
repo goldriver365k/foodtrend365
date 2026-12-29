@@ -83,6 +83,10 @@ export function ChartPage() {
         {COUNTRY_LABELS[query.country]} · {CHART_DESCRIPTIONS[query.chart]}
       </p>
 
+      {state.status === 'success' && state.data.note && (
+        <p className="mt-1 text-xs text-muted-foreground">{state.data.note}</p>
+      )}
+
       <FilterBar />
 
       {state.status === 'loading' && <StateMessage title="순위를 불러오는 중입니다" />}
@@ -94,7 +98,9 @@ export function ChartPage() {
         />
       )}
       {state.status === 'success' &&
-        (state.data.entries.length === 0 ? (
+        (state.data.unavailable ? (
+          <StateMessage title="데이터 없음" description={state.data.unavailable} />
+        ) : state.data.entries.length === 0 ? (
           <StateMessage title="조건에 맞는 메뉴가 없습니다" description="검색어나 필터를 바꿔 보세요." />
         ) : (
           <RankingTable entries={state.data.entries} caption={title} />

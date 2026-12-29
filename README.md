@@ -60,6 +60,26 @@ API만 사용하며, 실패하면 오류 화면을 보여주고 예시 데이터
 `overseas | us | jp | cn | fr`입니다. 차트별 개수 제한과 순위 계산은 서버가 담당하며,
 `search`가 있으면 제한 없이 실제 순위를 담아 돌려줍니다.
 
+## 네이버 검색 데이터 수집
+
+1. [네이버 클라우드 플랫폼](https://www.ncloud.com) 콘솔에서 `Application Services > NAVER API HUB`
+   이용을 신청하고, Application 을 등록할 때 검색어 트렌드를 선택합니다.
+2. Application 의 `인증 정보`에서 Client ID 와 Client Secret 을 확인해 `.env`에 넣습니다.
+   `.env`는 저장소에 올리지 않습니다.
+
+   ```
+   NAVER_CLIENT_ID=
+   NAVER_CLIENT_SECRET=
+   VITE_NAVER_SNAPSHOT_URL=/data/naver.json
+   ```
+
+3. `npm run collect:naver`를 실행하면 `public/data/naver.json`이 만들어집니다(요청 약 80회).
+
+- 지수는 `100 × √(기간 평균 검색량 ÷ 최댓값)`인 임시 산식입니다(`src/data/naver/snapshot.ts`).
+- 네이버 값은 상댓값이라 모든 요청에 기준 메뉴(`김치찌개`)를 넣어 척도를 맞춥니다.
+- 메뉴 이름을 그대로 검색어로 씁니다. 뜻이 여러 개인 이름은 검색어를 다듬어야 합니다.
+- 수집한 값을 공개 사이트에 싣기 전에 API 이용 약관의 저장·재배포 조건을 확인하세요.
+
 ## 색상
 
 색상은 `src/theme/tokens.css`의 토큰으로만 사용합니다. 강조 색상은

@@ -1,8 +1,8 @@
-import type { Menu } from '../types'
+import type { Menu } from './types'
 
-export type DemoMenu = Menu & { isNewTrend: boolean }
+export type CatalogMenu = Menu & { isNewTrend: boolean }
 
-// 화면 개발용 예시 목록. 실제 조사 결과가 아니다.
+// 조사 대상 메뉴 목록. isNewTrend 는 NEW 30 에 넣을 메뉴로 사람이 지정한 값이다.
 const rows: [string, Menu['category'], string, boolean?][] = [
   ['김치찌개', '한식', '국·탕'],
   ['된장찌개', '한식', '국·탕'],
@@ -160,10 +160,14 @@ const rows: [string, Menu['category'], string, boolean?][] = [
   ['전통 증류주', '주점', '주류', true],
 ]
 
-export const DEMO_MENUS: DemoMenu[] = rows.map(([name, category, subcategory, isNewTrend = false], index) => ({
-  id: `demo-${String(index + 1).padStart(3, '0')}`,
+export const MENUS: CatalogMenu[] = rows.map(([name, category, subcategory, isNewTrend = false], index) => ({
+  id: `menu-${String(index + 1).padStart(3, '0')}`,
   name,
   category,
   subcategory,
   isNewTrend,
 }))
+
+export function toMenu({ isNewTrend: _, ...menu }: CatalogMenu): Menu {
+  return menu
+}

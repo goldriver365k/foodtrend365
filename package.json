@@ -11,7 +11,8 @@
     "notices": "node scripts/generate-notices.mjs",
     "prebuild": "npm run notices",
     "predev": "npm run notices",
-    "test": "vitest run"
+    "test": "vitest run",
+    "collect:naver": "node --env-file-if-exists=.env scripts/collect-naver.ts"
   },
   "dependencies": {
     "@radix-ui/colors": "^3.0.0",

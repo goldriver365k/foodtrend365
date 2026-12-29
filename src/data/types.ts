@@ -54,6 +54,10 @@ export type DataOrigin = 'demo' | 'live'
 export interface RankingResult {
   origin: DataOrigin
   entries: RankingEntry[]
+  /** 데이터의 출처·기준일 안내 */
+  note?: string
+  /** 이 조건의 데이터를 아직 수집하지 않을 때의 안내 */
+  unavailable?: string
 }
 
 export interface MenuDetail {
