@@ -85,5 +85,8 @@ API만 사용하며, 실패하면 오류 화면을 보여주고 예시 데이터
 | [Pretendard](https://github.com/orioncactus/pretendard) | 1.3 | OFL-1.1 |
 | [Recharts](https://github.com/recharts/recharts) | 3.11 | MIT |
 
+헤더 로고 글자에는 [Magic UI](https://github.com/magicuidesign/magicui)(MIT)의
+`animated-gradient-text`를 사용합니다. 동작 줄이기 설정에서는 움직이지 않습니다.
+
 React 19, TypeScript 7, Vite 8, React Router 8을 함께 사용합니다. 라이선스 전문은 빌드할 때
 `third-party-notices.txt`로 생성되어 화면 하단에서 열립니다.

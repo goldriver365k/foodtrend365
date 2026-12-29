@@ -9,6 +9,7 @@
 @import '@radix-ui/colors/jade.css';
 @import '@radix-ui/colors/violet.css';
 @import '@radix-ui/colors/pink.css';
+@import '@radix-ui/colors/crimson.css';
 @import '@radix-ui/colors/tomato.css';
 @import '@radix-ui/colors/amber.css';
 @import '@radix-ui/colors/indigo.css';
@@ -27,6 +28,7 @@
   --brand-soft: var(--orange-3);
   --brand-tint: var(--orange-2);
   --brand-solid: var(--orange-11);
+  --brand-second: var(--crimson-11);
 }
 [data-accent='jade'] {
   --brand: var(--jade-9);
@@ -34,6 +36,7 @@
   --brand-soft: var(--jade-3);
   --brand-tint: var(--jade-2);
   --brand-solid: var(--jade-11);
+  --brand-second: var(--teal-11);
 }
 [data-accent='violet'] {
   --brand: var(--violet-9);
@@ -41,6 +44,7 @@
   --brand-soft: var(--violet-3);
   --brand-tint: var(--violet-2);
   --brand-solid: var(--violet-11);
+  --brand-second: var(--pink-11);
 }
 [data-accent='pink'] {
   --brand: var(--pink-9);
@@ -48,6 +52,7 @@
   --brand-soft: var(--pink-3);
   --brand-tint: var(--pink-2);
   --brand-solid: var(--pink-11);
+  --brand-second: var(--violet-11);
 }
 
 :root {

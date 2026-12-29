@@ -27,6 +27,12 @@ for (const dir of paths) {
   sections.set(pkg.name, `## ${pkg.name} ${pkg.version} (${pkg.license})\n\n${text.trim()}\n`)
 }
 
+// shadcn CLI 로 소스를 복사해 온 컴포넌트
+sections.set(
+  'magicui',
+  `## magicui (MIT) - animated-gradient-text\n\n${readFileSync('scripts/licenses/magicui.txt', 'utf8').trim()}\n`,
+)
+
 mkdirSync('public', { recursive: true })
 writeFileSync(
   'public/third-party-notices.txt',

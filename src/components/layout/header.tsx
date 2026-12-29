@@ -1,5 +1,6 @@
 import { User } from 'lucide-react'
 import { Link, NavLink } from 'react-router'
+import { AnimatedGradientText } from '@/components/ui/animated-gradient-text'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger,
@@ -13,7 +14,9 @@ export function Header() {
     <header className="border-t-4 border-b border-t-brand">
       <div className="mx-auto grid max-w-5xl grid-cols-[1fr_auto] items-center gap-x-4 gap-y-3 px-4 py-3 md:grid-cols-[auto_minmax(0,28rem)_auto] md:justify-between md:py-5">
         <Link to="/" className="justify-self-start text-xl font-extrabold tracking-tight md:text-2xl">
-          FOODTREND<span className="text-brand-text">365</span>
+          <AnimatedGradientText colorFrom="var(--brand-solid)" colorTo="var(--brand-second)">
+            FOODTREND365
+          </AnimatedGradientText>
         </Link>
         <div className="order-3 col-span-2 md:order-none md:col-span-1">
           <SearchBox />
