@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { MENUS } from '../menus'
+import { KEYWORD_ALIASES, MENUS } from '../menus'
 import type { RankingQuery } from '../types'
-import { collectNaver, collectionRanges } from './collect'
+import { collectNaver, collectionRanges, keywordsOf } from './collect'
 import { createNaverRepository } from './snapshot-repository'
 
 const credentials = { clientId: 'id', clientSecret: 'secret' }
@@ -71,5 +71,14 @@ describe('naver collector', () => {
       const result = await repo.getRankings({ ...query, ...patch })
       expect(result).toMatchObject({ entries: [], unavailable: expect.any(String) })
     }
+  })
+})
+
+describe('수집 검색어', () => {
+  it('다른 표기를 함께 찾고 네이버의 그룹당 20개 제한을 지킨다', () => {
+    expect(keywordsOf('돈카츠')).toEqual(['돈카츠', '돈까스', '돈가스'])
+    expect(MENUS.every((menu) => keywordsOf(menu.name).length <= 20)).toBe(true)
+    const names = new Set(MENUS.map((menu) => menu.name))
+    expect(Object.keys(KEYWORD_ALIASES).filter((name) => !names.has(name))).toEqual([])
   })
 })

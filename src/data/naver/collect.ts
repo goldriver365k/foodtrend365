@@ -2,7 +2,7 @@
  * NAVER API HUB 검색어 트렌드 수집.
  * 명세: https://api.ncloud-docs.com/docs/naver-api-hub-search-trend
  */
-import type { CatalogMenu } from '../menus.ts'
+import { KEYWORD_ALIASES, type CatalogMenu } from '../menus.ts'
 import { buildSnapshot, type IndexSnapshot, type Series } from './snapshot.ts'
 
 export const SEARCH_TREND_URL = 'https://naverapihub.apigw.ntruss.com/search-trend/v1/search'
@@ -46,7 +46,9 @@ export function collectionRanges(now: Date) {
   }
 }
 
-const keywordsOf = (name: string) => [...new Set([name, name.replace(/\s+/g, '')])]
+export const keywordsOf = (name: string) => [
+  ...new Set([name, name.replace(/\s+/g, ''), ...(KEYWORD_ALIASES[name] ?? [])]),
+]
 
 async function collectSeries(
   menus: CatalogMenu[],
