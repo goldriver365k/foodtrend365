@@ -128,3 +128,13 @@ React 19, TypeScript 7, Vite 8, React Router 8을 함께 사용합니다. 라이
   `Actions > 식재료 가격 수집` 을 실행합니다.
 - 화면에서 읽으려면 `VITE_PRICES_SNAPSHOT_URL=/data/prices.json` 을 설정합니다.
 - 공개 전에 위 페이지의 이용허락범위를 확인하세요.
+
+## 위키백과 조회수 수집 (해외 트렌드)
+
+[Wikimedia Pageviews API](https://doc.wikimedia.org/generated-data-platform/aqs/analytics-api/documentation/access-policy.html)
+(데이터 CC0 1.0, 키 불필요)에서 메뉴별 문서 조회수를 받아 `public/data/wiki.json` 을 만듭니다.
+
+- `npm run collect:wiki` 또는 `Actions > 위키백과 조회수 수집` 을 실행합니다.
+- 화면에서 읽으려면 `VITE_WIKI_SNAPSHOT_URL=/data/wiki.json` 을 설정합니다.
+- 국가가 아니라 **언어별** 값입니다. 미국=영어, 일본=일본어, 프랑스=프랑스어 문서이며 중국은 제공하지 않습니다.
+- 문서 제목은 `src/data/wiki/titles.ts` 에 있고, 문서가 없는 메뉴는 해외 순위에서 빠집니다.

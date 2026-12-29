@@ -1,0 +1,26 @@
+name: 위키백과 조회수 수집
+
+on:
+  push:
+    paths:
+      - .github/workflows/collect-wiki.yml
+      - scripts/collect-wiki.ts
+      - src/data/wiki/collect.ts
+      - src/data/wiki/titles.ts
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  collect-wiki:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - name: 수집
+        run: node scripts/collect-wiki.ts

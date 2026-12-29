@@ -5,4 +5,5 @@ interface ImportMetaEnv {
   readonly VITE_BRAND_ACCENT?: string
   readonly VITE_NAVER_SNAPSHOT_URL?: string
   readonly VITE_PRICES_SNAPSHOT_URL?: string
+  readonly VITE_WIKI_SNAPSHOT_URL?: string
 }

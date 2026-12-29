@@ -56,22 +56,24 @@ function Charts({ detail }: { detail: MenuDetail }) {
         </div>
         <DataTable caption="트렌드 지수 추이" rows={detail.history.map((h) => [h.label, h.trendIndex])} />
       </section>
-      <section>
-        <h2 className="mb-3 font-bold">데이터 출처별 지수</h2>
-        <div className="h-64" aria-hidden>
-          <ResponsiveContainer width="100%" height="100%">
-            <BarChart data={bySource} layout="vertical" margin={{ top: 0, right: 40, bottom: 0, left: 0 }}>
-              <XAxis type="number" domain={[0, 100]} hide />
-              <YAxis type="category" dataKey="label" width={76} tick={AXIS} tickLine={false} stroke="var(--line-strong)" />
-              <Tooltip {...TOOLTIP} cursor={{ fill: 'var(--surface-hover)' }} />
-              <Bar dataKey="trendIndex" fill="var(--brand)" barSize={18} radius={[0, 4, 4, 0]} isAnimationActive={false}>
-                <LabelList dataKey="trendIndex" position="right" fill="var(--text)" fontSize={12} formatter={(v: unknown) => Number(v).toFixed(1)} />
-              </Bar>
-            </BarChart>
-          </ResponsiveContainer>
-        </div>
-        <DataTable caption="데이터 출처별 지수" rows={bySource.map((s) => [s.label, s.trendIndex])} />
-      </section>
+      {bySource.length > 0 && (
+        <section>
+          <h2 className="mb-3 font-bold">데이터 출처별 지수</h2>
+          <div className="h-64" aria-hidden>
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart data={bySource} layout="vertical" margin={{ top: 0, right: 40, bottom: 0, left: 0 }}>
+                <XAxis type="number" domain={[0, 100]} hide />
+                <YAxis type="category" dataKey="label" width={76} tick={AXIS} tickLine={false} stroke="var(--line-strong)" />
+                <Tooltip {...TOOLTIP} cursor={{ fill: 'var(--surface-hover)' }} />
+                <Bar dataKey="trendIndex" fill="var(--brand)" barSize={18} radius={[0, 4, 4, 0]} isAnimationActive={false}>
+                  <LabelList dataKey="trendIndex" position="right" fill="var(--text)" fontSize={12} formatter={(v: unknown) => Number(v).toFixed(1)} />
+                </Bar>
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
+          <DataTable caption="데이터 출처별 지수" rows={bySource.map((s) => [s.label, s.trendIndex])} />
+        </section>
+      )}
     </div>
   )
 }
