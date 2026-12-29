@@ -1,0 +1,68 @@
+/*
+ * FOODTREND365 디자인 토큰.
+ * 화면 코드에서는 색상 값을 직접 쓰지 않고 여기의 의미 토큰만 사용한다.
+ */
+@import '@radix-ui/colors/slate.css';
+@import '@radix-ui/colors/red.css';
+@import '@radix-ui/colors/blue.css';
+@import '@radix-ui/colors/orange.css';
+@import '@radix-ui/colors/jade.css';
+@import '@radix-ui/colors/violet.css';
+@import '@radix-ui/colors/pink.css';
+
+/* 브랜드 강조 색상 팔레트. <html data-accent="..."> 값으로 전환한다. */
+:root,
+[data-accent='orange'] {
+  --brand: var(--orange-9);
+  --brand-text: var(--orange-11);
+  --brand-soft: var(--orange-3);
+}
+[data-accent='jade'] {
+  --brand: var(--jade-9);
+  --brand-text: var(--jade-11);
+  --brand-soft: var(--jade-3);
+}
+[data-accent='violet'] {
+  --brand: var(--violet-9);
+  --brand-text: var(--violet-11);
+  --brand-soft: var(--violet-3);
+}
+[data-accent='pink'] {
+  --brand: var(--pink-9);
+  --brand-text: var(--pink-11);
+  --brand-soft: var(--pink-3);
+}
+
+:root {
+  color-scheme: light;
+  --surface: white;
+  --surface-subtle: var(--slate-2);
+  --surface-hover: var(--slate-3);
+  --text: var(--slate-12);
+  --text-sub: var(--slate-11);
+  --line: var(--slate-5);
+  --line-strong: var(--slate-7);
+  --rank-up: var(--red-11);
+  --rank-down: var(--blue-11);
+
+  /* shadcn/ui 토큰 연결 */
+  --background: var(--surface);
+  --foreground: var(--text);
+  --card: var(--surface);
+  --card-foreground: var(--text);
+  --popover: var(--surface);
+  --popover-foreground: var(--text);
+  --primary: var(--text);
+  --primary-foreground: var(--surface);
+  --secondary: var(--surface-hover);
+  --secondary-foreground: var(--text);
+  --muted: var(--surface-subtle);
+  --muted-foreground: var(--text-sub);
+  --accent: var(--surface-hover);
+  --accent-foreground: var(--text);
+  --destructive: var(--red-11);
+  --border: var(--line);
+  --input: var(--line-strong);
+  --ring: var(--brand);
+  --radius: 0.625rem;
+}
