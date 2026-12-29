@@ -118,3 +118,13 @@ API만 사용하며, 실패하면 오류 화면을 보여주고 예시 데이터
 
 React 19, TypeScript 7, Vite 8, React Router 8을 함께 사용합니다. 라이선스 전문은 빌드할 때
 `third-party-notices.txt`로 생성되어 화면 하단에서 열립니다.
+
+## 식재료 가격 수집
+
+한국농수산식품유통공사의 [지역별 품목별 도·소매 가격](https://www.data.go.kr/data/15156062/openapi.do)에서
+서울 소매가 최근 30일을 받아 `public/data/prices.json` 을 만듭니다.
+
+- GitHub 시크릿(또는 `.env`)에 `DATA_GO_KR_KEY` 를 저장한 뒤 `npm run collect:prices` 또는
+  `Actions > 식재료 가격 수집` 을 실행합니다.
+- 화면에서 읽으려면 `VITE_PRICES_SNAPSHOT_URL=/data/prices.json` 을 설정합니다.
+- 공개 전에 위 페이지의 이용허락범위를 확인하세요.
