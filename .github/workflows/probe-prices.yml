@@ -1,0 +1,26 @@
+name: 식재료 가격 점검
+
+on:
+  push:
+    paths:
+      - .github/workflows/probe-prices.yml
+      - scripts/probe-prices.ts
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - name: 점검
+        run: node scripts/probe-prices.ts
+        env:
+          DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
