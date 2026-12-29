@@ -75,6 +75,12 @@ API만 사용하며, 실패하면 오류 화면을 보여주고 예시 데이터
 
 3. `npm run collect:naver`를 실행하면 `public/data/naver.json`이 만들어집니다(요청 약 80회).
 
+### GitHub Actions 에서 실행
+
+저장소 `Settings > Secrets and variables > Actions` 에 `NAVER_CLIENT_ID`, `NAVER_CLIENT_SECRET` 을
+저장한 뒤, `Actions > 네이버 검색 트렌드 수집 > Run workflow` 를 누릅니다.
+수집 파일은 기본적으로 보관하지 않습니다.
+
 - 지수는 `100 × √(기간 평균 검색량 ÷ 최댓값)`인 임시 산식입니다(`src/data/naver/snapshot.ts`).
 - 네이버 값은 상댓값이라 모든 요청에 기준 메뉴(`김치찌개`)를 넣어 척도를 맞춥니다.
 - 메뉴 이름을 그대로 검색어로 씁니다. 뜻이 여러 개인 이름은 검색어를 다듬어야 합니다.

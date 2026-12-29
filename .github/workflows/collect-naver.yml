@@ -1,0 +1,39 @@
+name: 네이버 검색 트렌드 수집
+
+on:
+  workflow_dispatch:
+    inputs:
+      upload:
+        description: 수집 파일 내려받기 허용 (공개 저장소에서는 다른 사람도 받을 수 있음)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: collect-naver
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          package-manager-cache: false
+      # 수집기는 외부 패키지를 쓰지 않아 npm install 이 필요 없다.
+      - name: 수집
+        run: node scripts/collect-naver.ts
+        env:
+          NAVER_CLIENT_ID: ${{ secrets.NAVER_CLIENT_ID }}
+          NAVER_CLIENT_SECRET: ${{ secrets.NAVER_CLIENT_SECRET }}
+      - name: 수집 파일 보관 (1일)
+        if: ${{ inputs.upload }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: naver-snapshot
+          path: public/data/naver.json
+          retention-days: 1

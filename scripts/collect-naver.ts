@@ -5,7 +5,7 @@ import { collectNaver } from '../src/data/naver/collect.ts'
 
 const { NAVER_CLIENT_ID: clientId, NAVER_CLIENT_SECRET: clientSecret } = process.env
 if (!clientId || !clientSecret) {
-  console.error('NAVER_CLIENT_ID 와 NAVER_CLIENT_SECRET 환경 변수가 필요합니다. (.env 파일 가능)')
+  console.error('NAVER_CLIENT_ID 와 NAVER_CLIENT_SECRET 값이 필요합니다. (.env 파일 또는 GitHub Actions 시크릿)')
   process.exit(1)
 }
 
