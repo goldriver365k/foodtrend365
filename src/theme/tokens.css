@@ -9,6 +9,15 @@
 @import '@radix-ui/colors/jade.css';
 @import '@radix-ui/colors/violet.css';
 @import '@radix-ui/colors/pink.css';
+@import '@radix-ui/colors/tomato.css';
+@import '@radix-ui/colors/amber.css';
+@import '@radix-ui/colors/indigo.css';
+@import '@radix-ui/colors/grass.css';
+@import '@radix-ui/colors/teal.css';
+@import '@radix-ui/colors/brown.css';
+@import '@radix-ui/colors/plum.css';
+@import '@radix-ui/colors/yellow.css';
+@import '@radix-ui/colors/cyan.css';
 
 /* 브랜드 강조 색상 팔레트. <html data-accent="..."> 값으로 전환한다. */
 :root,
@@ -16,21 +25,29 @@
   --brand: var(--orange-9);
   --brand-text: var(--orange-11);
   --brand-soft: var(--orange-3);
+  --brand-tint: var(--orange-2);
+  --brand-solid: var(--orange-11);
 }
 [data-accent='jade'] {
   --brand: var(--jade-9);
   --brand-text: var(--jade-11);
   --brand-soft: var(--jade-3);
+  --brand-tint: var(--jade-2);
+  --brand-solid: var(--jade-11);
 }
 [data-accent='violet'] {
   --brand: var(--violet-9);
   --brand-text: var(--violet-11);
   --brand-soft: var(--violet-3);
+  --brand-tint: var(--violet-2);
+  --brand-solid: var(--violet-11);
 }
 [data-accent='pink'] {
   --brand: var(--pink-9);
   --brand-text: var(--pink-11);
   --brand-soft: var(--pink-3);
+  --brand-tint: var(--pink-2);
+  --brand-solid: var(--pink-11);
 }
 
 :root {
@@ -44,6 +61,15 @@
   --line-strong: var(--slate-7);
   --rank-up: var(--red-11);
   --rank-down: var(--blue-11);
+  --rank-up-soft: var(--red-3);
+  --rank-down-soft: var(--blue-3);
+
+  /* 데이터 출처 표시색 (항상 이름과 함께 쓴다) */
+  --source-instagram: var(--pink-9);
+  --source-youtube: var(--red-9);
+  --source-tiktok: var(--cyan-9);
+  --source-naver: var(--grass-9);
+  --source-google: var(--blue-9);
 
   /* shadcn/ui 토큰 연결 */
   --background: var(--surface);
@@ -65,4 +91,57 @@
   --input: var(--line-strong);
   --ring: var(--brand);
   --radius: 0.625rem;
+}
+
+/*
+ * 업종 색상. Radix 단계 용도를 따른다: 4 = 옅은 배경, 11 = 그 위의 글자·아이콘.
+ * <span data-tone="teal"> 처럼 지정하고 --tone-* 를 사용한다.
+ */
+[data-tone='tomato'] {
+  --tone-soft: var(--tomato-4);
+  --tone-text: var(--tomato-11);
+}
+[data-tone='pink'] {
+  --tone-soft: var(--pink-4);
+  --tone-text: var(--pink-11);
+}
+[data-tone='amber'] {
+  --tone-soft: var(--amber-4);
+  --tone-text: var(--amber-11);
+}
+[data-tone='indigo'] {
+  --tone-soft: var(--indigo-4);
+  --tone-text: var(--indigo-11);
+}
+[data-tone='grass'] {
+  --tone-soft: var(--grass-4);
+  --tone-text: var(--grass-11);
+}
+[data-tone='teal'] {
+  --tone-soft: var(--teal-4);
+  --tone-text: var(--teal-11);
+}
+[data-tone='orange'] {
+  --tone-soft: var(--orange-4);
+  --tone-text: var(--orange-11);
+}
+[data-tone='brown'] {
+  --tone-soft: var(--brown-4);
+  --tone-text: var(--brown-11);
+}
+[data-tone='plum'] {
+  --tone-soft: var(--plum-4);
+  --tone-text: var(--plum-11);
+}
+[data-tone='yellow'] {
+  --tone-soft: var(--yellow-4);
+  --tone-text: var(--yellow-11);
+}
+[data-tone='cyan'] {
+  --tone-soft: var(--cyan-4);
+  --tone-text: var(--cyan-11);
+}
+[data-tone='violet'] {
+  --tone-soft: var(--violet-4);
+  --tone-text: var(--violet-11);
 }

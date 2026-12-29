@@ -38,15 +38,17 @@ export function ChartPage() {
     <>
       <title>{`${title} · FOODTREND365`}</title>
       <div className="flex flex-wrap items-center justify-between gap-x-6 border-b">
-        <nav aria-label="차트 종류" className="flex gap-5">
+        <nav aria-label="차트 종류" className="flex gap-1">
           {CHARTS.map((chart) => (
             <Link
               key={chart}
               to={chartLink(chart)}
               aria-current={query.chart === chart ? 'page' : undefined}
               className={cn(
-                'py-3 text-sm font-bold',
-                query.chart === chart ? 'text-brand-text' : 'text-muted-foreground',
+                'my-2 rounded-full px-3 py-1.5 text-sm font-bold',
+                query.chart === chart
+                  ? 'bg-brand-solid text-white'
+                  : 'text-muted-foreground hover:bg-brand-soft hover:text-brand-text',
               )}
             >
               {CHART_LABELS[chart]}
@@ -62,7 +64,9 @@ export function ChartPage() {
               onClick={() => setFilter('period', period === 'day' ? '' : period)}
               className={cn(
                 'rounded-md px-3 py-1 text-sm',
-                query.period === period ? 'bg-secondary font-bold' : 'text-muted-foreground',
+                query.period === period
+                  ? 'bg-brand-soft font-bold text-brand-text'
+                  : 'text-muted-foreground',
               )}
             >
               {PERIOD_LABELS[period]}

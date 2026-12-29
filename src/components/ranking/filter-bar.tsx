@@ -4,6 +4,14 @@ import { CATEGORIES } from '@/data/types'
 import { useFilters } from '@/hooks/use-filters'
 import { cn } from '@/lib/utils'
 
+const SOURCE_DOTS: Record<string, string> = {
+  instagram: 'bg-(--source-instagram)',
+  youtube: 'bg-(--source-youtube)',
+  tiktok: 'bg-(--source-tiktok)',
+  naver: 'bg-(--source-naver)',
+  google: 'bg-(--source-google)',
+}
+
 function FilterSelect({ label, value, options, onChange }: {
   label: string
   value: string
@@ -57,12 +65,15 @@ export function FilterBar() {
             aria-pressed={query.platform === value}
             onClick={() => setFilter('platform', value)}
             className={cn(
-              'h-8 shrink-0 rounded-full px-3 text-sm whitespace-nowrap',
+              'inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full px-3 text-sm whitespace-nowrap',
               query.platform === value
                 ? 'bg-primary font-semibold text-primary-foreground'
                 : 'text-muted-foreground hover:bg-accent',
             )}
           >
+            {value in SOURCE_DOTS && (
+              <span className={cn('size-2 rounded-full', SOURCE_DOTS[value])} aria-hidden />
+            )}
             {PLATFORM_LABELS[value]}
           </button>
         ))}

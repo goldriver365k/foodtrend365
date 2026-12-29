@@ -3,6 +3,7 @@ import { Link, useLocation, useParams } from 'react-router'
 import { Bar, BarChart, CartesianGrid, LabelList, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { CHART_PATHS } from '@/components/layout/nav-items'
 import { DemoBadge } from '@/components/demo-badge'
+import { CategoryBadge } from '@/components/ranking/category-badge'
 import { FavoriteButton } from '@/components/ranking/favorite-button'
 import { FoodImage } from '@/components/ranking/food-image'
 import { RankChange } from '@/components/ranking/rank-change'
@@ -113,13 +114,15 @@ export default function MenuDetailPage() {
             <h1 className="min-w-0 text-2xl font-extrabold tracking-tight sm:text-3xl">{menu.name}</h1>
             <FavoriteButton menu={menu} />
           </div>
-          <p className="text-muted-foreground">{menu.category} · {menu.subcategory}</p>
+          <p className="flex items-center gap-2 text-muted-foreground">
+            <CategoryBadge category={menu.category} /> {menu.subcategory}
+          </p>
           <p className="mt-1 text-xs text-muted-foreground">
             {PERIOD_LABELS[scope.period]} · {COUNTRY_LABELS[scope.country]} · {PLATFORM_LABELS[scope.platform]}
           </p>
         </div>
       </div>
-      <dl className="my-8 grid grid-cols-2 border-y py-4 text-center">
+      <dl className="my-8 grid grid-cols-2 rounded-xl bg-brand-tint py-4 text-center">
         <div>
           <dt className="text-sm text-muted-foreground">전체 메뉴 중 순위</dt>
           <dd className="mt-1 flex items-center justify-center gap-2 text-2xl font-bold tabular-nums">

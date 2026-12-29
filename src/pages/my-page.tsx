@@ -1,5 +1,6 @@
 import { Link } from 'react-router'
 import { DemoBadge } from '@/components/demo-badge'
+import { CategoryBadge } from '@/components/ranking/category-badge'
 import { FavoriteButton } from '@/components/ranking/favorite-button'
 import { FoodImage } from '@/components/ranking/food-image'
 import { StateMessage } from '@/components/state-message'
@@ -32,7 +33,9 @@ export function MyPage() {
               <FoodImage menu={menu} className="size-14" />
               <Link to={`/menu/${menu.id}`} className="min-w-0 flex-1 hover:underline">
                 <span className="block truncate font-semibold">{menu.name}</span>
-                <span className="block text-sm text-muted-foreground">{menu.category} · {menu.subcategory}</span>
+                <span className="mt-0.5 flex items-center gap-2 text-sm text-muted-foreground">
+                  <CategoryBadge category={menu.category} /> {menu.subcategory}
+                </span>
               </Link>
               <FavoriteButton menu={menu} />
             </li>

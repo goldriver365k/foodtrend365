@@ -10,7 +10,7 @@ import { SearchBox } from './search-box'
 
 export function Header() {
   return (
-    <header className="border-b">
+    <header className="border-t-4 border-b border-t-brand">
       <div className="mx-auto grid max-w-5xl grid-cols-[1fr_auto] items-center gap-x-4 gap-y-3 px-4 py-3 md:grid-cols-[auto_minmax(0,28rem)_auto] md:justify-between md:py-5">
         <Link to="/" className="justify-self-start text-xl font-extrabold tracking-tight md:text-2xl">
           FOODTREND<span className="text-brand-text">365</span>
@@ -24,7 +24,7 @@ export function Header() {
           </Button>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="outline" className="rounded-full">
+              <Button variant="outline" className="rounded-full border-brand bg-brand-soft text-brand-text">
                 <User /> MY
               </Button>
             </DropdownMenuTrigger>
@@ -50,7 +50,7 @@ export function Header() {
                   cn(
                     'block border-b-2 py-2.5 text-[15px] whitespace-nowrap',
                     isActive
-                      ? 'border-brand font-bold'
+                      ? 'border-brand font-bold text-brand-text'
                       : 'border-transparent text-muted-foreground hover:text-foreground',
                   )
                 }

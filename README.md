@@ -65,6 +65,8 @@ API만 사용하며, 실패하면 오류 화면을 보여주고 예시 데이터
 색상은 `src/theme/tokens.css`의 토큰으로만 사용합니다. 강조 색상은
 `orange | jade | violet | pink` 중에서 `VITE_BRAND_ACCENT`로 바꾸며, 관리자 페이지에서는
 `applyBrandAccent()`를 호출하면 됩니다. 순위 상승은 레드, 하락은 블루입니다.
+업종마다 고유한 색이 있으며(`src/theme/category-tones.ts`), Radix 색상 단계 3~4는 배경,
+9는 강조, 11은 글자에 씁니다.
 
 ## 음식 사진
 

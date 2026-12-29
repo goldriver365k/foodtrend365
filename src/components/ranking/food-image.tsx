@@ -4,6 +4,7 @@ import {
 } from 'lucide-react'
 import type { Category, Menu } from '@/data/types'
 import { cn } from '@/lib/utils'
+import { CATEGORY_TONES } from '@/theme/category-tones'
 
 const ICONS: Record<Category, LucideIcon> = {
   한식: Beef, 분식: Utensils, 중식: Soup, 일식: Fish, 양식: Pizza, 아시안: Soup,
@@ -23,7 +24,8 @@ export function FoodImage({ menu, className }: { menu: Menu; className?: string 
     <span
       role="img"
       aria-label={`${menu.name} 사진 준비 중`}
-      className={cn(box, 'grid place-items-center bg-muted text-muted-foreground')}
+      data-tone={CATEGORY_TONES[menu.category]}
+      className={cn(box, 'grid place-items-center bg-tone-soft text-tone-text')}
     >
       <Icon className="size-1/2" strokeWidth={1.5} />
     </span>
