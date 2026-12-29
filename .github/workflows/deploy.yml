@@ -1,0 +1,84 @@
+name: 사이트 배포
+
+on:
+  push:
+    paths:
+      - .github/workflows/deploy.yml
+      - src/**
+      - public/**
+      - scripts/**
+      - index.html
+      - package.json
+      - package-lock.json
+      - vite.config.ts
+  schedule:
+    # 매일 05:23 (한국 시간)
+    - cron: '23 20 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-pages
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+
+      # 수집이 실패하면 마지막으로 성공한 자료(조사일이 함께 표시됨)를 그대로 쓴다.
+      # 자료가 한 번도 없으면 화면에 "불러오지 못했습니다"가 나오고, 가짜 값은 만들지 않는다.
+      - uses: actions/cache/restore@v6
+        with:
+          path: public/data
+          key: site-data-${{ github.run_id }}
+          restore-keys: site-data-
+      # 코드만 바뀐 배포는 저장해 둔 자료가 있으면 다시 수집하지 않는다.
+      - name: 식재료 가격 수집
+        if: github.event_name != 'push' || hashFiles('public/data/prices.json') == ''
+        continue-on-error: true
+        run: node scripts/collect-prices.ts
+        env:
+          DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
+      - name: 위키백과 조회수 수집
+        if: github.event_name != 'push' || hashFiles('public/data/wiki.json') == ''
+        continue-on-error: true
+        run: node scripts/collect-wiki.ts
+      - uses: actions/cache/save@v6
+        if: hashFiles('public/data/*.json') != ''
+        with:
+          path: public/data
+          key: site-data-${{ github.run_id }}
+
+      - run: npm test
+      # 네이버 수집 자료는 이용 범위를 확인하기 전까지 싣지 않는다(국내 순위는 DEMO 표시).
+      - run: npm run build -- --base=/${{ github.event.repository.name }}/
+        env:
+          VITE_PRICES_SNAPSHOT_URL: /${{ github.event.repository.name }}/data/prices.json
+          VITE_WIKI_SNAPSHOT_URL: /${{ github.event.repository.name }}/data/wiki.json
+      # 주소를 직접 열거나 새로고침해도 화면이 나오게 한다.
+      - run: cp dist/index.html dist/404.html
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

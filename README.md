@@ -138,3 +138,9 @@ React 19, TypeScript 7, Vite 8, React Router 8을 함께 사용합니다. 라이
 - 화면에서 읽으려면 `VITE_WIKI_SNAPSHOT_URL=/data/wiki.json` 을 설정합니다.
 - 국가가 아니라 **언어별** 값입니다. 미국=영어, 일본=일본어, 프랑스=프랑스어 문서이며 중국은 제공하지 않습니다.
 - 문서 제목은 `src/data/wiki/titles.ts` 에 있고, 문서가 없는 메뉴는 해외 순위에서 빠집니다.
+
+## 사이트 배포 (GitHub Pages)
+
+저장소 `Settings > Pages > Source` 를 `GitHub Actions` 로 설정하면, `사이트 배포` 워크플로가
+매일 자료를 수집해 https://goldriver365k.github.io/foodtrend365/ 에 올립니다.
+식재료 가격과 해외 트렌드(위키백과)는 실제 자료이고, 국내 순위는 DEMO 입니다.
