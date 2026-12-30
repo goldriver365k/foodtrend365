@@ -2,6 +2,7 @@
  * 한국농수산식품유통공사 지역별 품목별 도·소매 가격(공공데이터포털 15156062) 수집.
  * 서울 소매가의 최근 30일 조사값을 받아 품목별 최신 가격과 비교 가격을 만든다.
  */
+import { fetchWithRetry, type Options } from '../data-go-kr.ts'
 import type { IngredientPrice, PriceSnapshot } from './types.ts'
 
 export const PRICE_URL = 'https://apis.data.go.kr/B552845/perRegion/price'
@@ -9,7 +10,6 @@ const SEOUL = '1101'
 const RETAIL = '01'
 const PAGE_SIZE = 1000
 const MAX_PAGES = 30
-const ATTEMPTS = 5
 
 type Row = Record<string, string | undefined>
 
@@ -17,18 +17,6 @@ const DAY = 86_400_000
 const ymd = (date: Date) => date.toISOString().slice(0, 10).replaceAll('-', '')
 const isoDate = (value: string) => `${value.slice(0, 4)}-${value.slice(4, 6)}-${value.slice(6, 8)}`
 const toPrice = (value: string | undefined) => Number(String(value ?? '').replaceAll(',', ''))
-
-/** 해외 서버에서는 접속이 가끔 실패한다. 연결 자체가 안 될 때만 다시 시도한다. */
-async function fetchWithRetry(url: URL, fetcher: typeof fetch, retryDelay: number) {
-  for (let attempt = 1; ; attempt++) {
-    try {
-      return await fetcher(url, { signal: AbortSignal.timeout(60_000) })
-    } catch (error) {
-      if (attempt >= ATTEMPTS) throw error
-      await new Promise((resolve) => setTimeout(resolve, retryDelay * attempt))
-    }
-  }
-}
 
 export function summarize(rows: Row[]): IngredientPrice[] {
   const groups = new Map<string, Row[]>()
@@ -64,14 +52,8 @@ export function summarize(rows: Row[]): IngredientPrice[] {
     .sort((a, b) => a.id.localeCompare(b.id))
 }
 
-export async function collectPrices(
-  key: string,
-  {
-    fetcher = fetch,
-    now = new Date(),
-    retryDelay = 10_000,
-  }: { fetcher?: typeof fetch; now?: Date; retryDelay?: number } = {},
-): Promise<PriceSnapshot> {
+export async function collectPrices(key: string, options: Options = {}): Promise<PriceSnapshot> {
+  const now = options.now ?? new Date()
   const kst = now.getTime() + 9 * 3600_000
   const rows: Row[] = []
 
@@ -89,7 +71,7 @@ export async function collectPrices(
       'cond[se_cd::EQ]': RETAIL,
     }).toString()
 
-    const response = await fetchWithRetry(url, fetcher, retryDelay)
+    const response = await fetchWithRetry(url, options)
     const text = await response.text()
     if (!response.ok) throw new Error(`가격 API 오류 ${response.status}: ${text.slice(0, 300)}`)
 

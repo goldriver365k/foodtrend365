@@ -52,6 +52,18 @@ jobs:
         if: github.event_name != 'push' || hashFiles('public/data/wiki.json') == ''
         continue-on-error: true
         run: node scripts/collect-wiki.ts
+      - name: 외식 브랜드 수집
+        if: github.event_name != 'push' || hashFiles('public/data/brands.json') == ''
+        continue-on-error: true
+        run: node scripts/collect-brands.ts
+        env:
+          DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
+      - name: 정책뉴스 수집
+        if: github.event_name != 'push' || hashFiles('public/data/news.json') == ''
+        continue-on-error: true
+        run: node scripts/collect-news.ts
+        env:
+          DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
       - uses: actions/cache/save@v6
         if: hashFiles('public/data/*.json') != ''
         with:
@@ -64,6 +76,8 @@ jobs:
         env:
           VITE_PRICES_SNAPSHOT_URL: /${{ github.event.repository.name }}/data/prices.json
           VITE_WIKI_SNAPSHOT_URL: /${{ github.event.repository.name }}/data/wiki.json
+          VITE_BRANDS_SNAPSHOT_URL: /${{ github.event.repository.name }}/data/brands.json
+          VITE_NEWS_SNAPSHOT_URL: /${{ github.event.repository.name }}/data/news.json
       # 주소를 직접 열거나 새로고침해도 화면이 나오게 한다.
       - run: cp dist/index.html dist/404.html
       - uses: actions/upload-pages-artifact@v5

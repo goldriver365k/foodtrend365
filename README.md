@@ -149,3 +149,12 @@ React 19, TypeScript 7, Vite 8, React Router 8을 함께 사용합니다. 라이
 
 - 해외 관심도 비교: 위키백과 조회수 지수로 메뉴 3개까지 비교합니다.
 - 원가 계산기: 식재료 소매가로 재료비와 원가율을 계산합니다. 입력값은 저장하지 않습니다.
+
+## 브랜드·외식업 뉴스
+
+`DATA_GO_KR_KEY` 와 아래 자료의 활용신청이 필요합니다. `npm run collect:brands`, `npm run collect:news` 또는
+`사이트 배포` 워크플로가 수집합니다.
+
+- 브랜드: 공정거래위원회 가맹정보 [15125467](https://www.data.go.kr/data/15125467/openapi.do),
+  [15110284](https://www.data.go.kr/data/15110284/openapi.do). 사업자번호와 대표자 이름은 저장하지 않습니다.
+- 뉴스: 정책브리핑 정책뉴스 [15095335](https://www.data.go.kr/data/15095335/openapi.do). 제목과 원문 주소만 저장합니다.

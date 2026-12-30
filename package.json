@@ -13,6 +13,8 @@
     "predev": "npm run notices",
     "test": "vitest run",
     "collect:wiki": "node scripts/collect-wiki.ts",
+    "collect:brands": "node --env-file-if-exists=.env scripts/collect-brands.ts",
+    "collect:news": "node --env-file-if-exists=.env scripts/collect-news.ts",
     "collect:prices": "node --env-file-if-exists=.env scripts/collect-prices.ts",
     "collect:naver": "node --env-file-if-exists=.env scripts/collect-naver.ts"
   },
