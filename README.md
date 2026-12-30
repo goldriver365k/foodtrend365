@@ -144,3 +144,8 @@ React 19, TypeScript 7, Vite 8, React Router 8을 함께 사용합니다. 라이
 저장소 `Settings > Pages > Source` 를 `GitHub Actions` 로 설정하면, `사이트 배포` 워크플로가
 매일 자료를 수집해 https://goldriver365k.github.io/foodtrend365/ 에 올립니다.
 식재료 가격과 해외 트렌드(위키백과)는 실제 자료이고, 국내 순위는 DEMO 입니다.
+
+## 메뉴 연구소 (`/lab`)
+
+- 해외 관심도 비교: 위키백과 조회수 지수로 메뉴 3개까지 비교합니다.
+- 원가 계산기: 식재료 소매가로 재료비와 원가율을 계산합니다. 입력값은 저장하지 않습니다.

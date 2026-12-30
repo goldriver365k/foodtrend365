@@ -20,9 +20,13 @@ export const router = createBrowserRouter(
           path: '/ingredients',
           lazy: async () => ({ Component: (await import('@/pages/ingredients-page')).default }),
         },
+        {
+          path: '/lab',
+          lazy: async () => ({ Component: (await import('@/pages/lab-page')).default }),
+        },
         { path: '/my', element: <MyPage /> },
         { path: '/charts', element: <ChartsPage /> },
-        ...['/brands', '/lab', '/news', '/login'].map((path) => ({
+        ...['/brands', '/news', '/login'].map((path) => ({
           path,
           element: <ComingSoonPage />,
         })),
